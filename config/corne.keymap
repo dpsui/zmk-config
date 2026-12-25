@@ -9,6 +9,12 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/rgb.h>
 
+/** enable all 27 leds **/
+&led_strip {
+    chain-length = <27>;
+};
+
+
 / {
         keymap {
                 compatible = "zmk,keymap";
