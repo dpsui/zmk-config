@@ -15,8 +15,20 @@
 };
 
 
-
+/** &trans key fall through to the layers beneath **/
 / {
+
+combos {
+    compatible = "zmk,combos";
+
+    alt_lwr {
+        timeout-ms = <50>;
+        key-positions = <36 37>;
+        bindings = <&mo 3>;
+    };
+};
+
+
 keymap {
         compatible = "zmk,keymap";
 
@@ -61,7 +73,23 @@ bindings = <
                                      &kp RALT    &trans      &kp SPACE          &kp RET     &trans      &kp LGUI
         >;
   };
+
+          alt_lwr_layer {
+// -----------------------------------------------------------------------------------------
+// |      |  1  |  2  |  3  |  4  |  5    |   |  6  |  7  |  8  |  9  |  0  | BSPC |
+// |      | BT1 | BT2 | BT3 | BT4 | BT5   |   | LFT | DWN |  UP | RGT |     |      |
+// |      | LTO | LHU | LEF |     | BTCLR |   |     |     |     |     |     | ESC  |
+//                    | ALT |     | SPC   |   | ENT |     | GUI |
+bindings = <
+   &trans      &kp N1           &kp N2           &kp N3           &kp N4         &kp N5              &kp N6     &kp N7     &kp N8     &kp N9     &kp N0   &kp BSPC
+   &trans      &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3   &bt BT_SEL 4        &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &trans   &trans
+   &trans      &rgb_ug RGB_TOG  &rgb_ug RGB_HUI  &rgb_ug RGB_EFF  &trans         &bt BT_CLR          &trans     &trans     &trans     &trans     &trans   &kp ESC
+                                                 &kp RALT         &trans         &kp SPACE           &kp RET    &trans     &kp LGUI
+        >;
+  };
+
  };
+
 };
 
 
